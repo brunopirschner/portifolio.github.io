@@ -1,75 +1,30 @@
-"use client";
-
 import Link from "next/link";
+import { navigation, site } from "@/lib/site";
 
-export default function Header({ scrollToSection }) {
-
+export default function Header() {
   return (
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-neutral-900/80 backdrop-blur-md">
+      <nav
+        aria-label="Navegação principal"
+        className="mx-auto flex max-w-7xl items-center justify-center px-6 py-4 md:justify-between"
+      >
+        <Link
+          href="/"
+          className="hidden text-xl font-semibold tracking-tight text-white transition-opacity hover:opacity-70 md:block"
+        >
+          {site.name}
+        </Link>
 
-    <header className="fixed top-0 left-0 w-full z-50 bg-transparent">
-
-      <nav className="max-w-7xl mx-auto px-6 py-5 flex justify-center md:justify-between items-center">
-
-        {/* Logo */}
-        <h1 className="text-xl font-semibold tracking-tight text-white dark:text-white font-sans">
-
-          {/* No mobile, o nome some */}
-          <span className="block md:hidden"></span>
-
-          {/* Desktop: nome completo */}
-          <ul>
-            <li>
-              <button
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                className="hidden md:block hover:opacity-70 transition-opacity"
-              >
-                Bruno Marques
-              </button>
+        <ul className="flex items-center gap-5 text-sm font-medium text-neutral-200 sm:gap-6">
+          {navigation.map(({ id, label }) => (
+            <li key={id}>
+              <Link href={`/#${id}`} className="transition-opacity hover:opacity-70">
+                {label}
+              </Link>
             </li>
-          </ul>
-
-
-        </h1>
-
-        {/* Links */}
-        <ul className="flex items-center gap-6 text-sm font-medium text-gray-200 dark:text-gray-200 font-sans">
-
-          {/* Apresentação */}
-          <li>
-            <button
-              onClick={() => scrollToSection("apresentacao")}
-              className="hover:opacity-70 transition-opacity"
-            >
-              Apresentação
-            </button>
-          </li>
-
-          {/* Projetos */}
-          <li>
-            <button
-              onClick={() => scrollToSection("projetos")}
-              className="hover:opacity-70 transition-opacity"
-            >
-              Projetos
-            </button>
-          </li>
-
-          {/* Contato */}
-          <li>
-            <button
-              onClick={() => scrollToSection("contato")}
-              className="hover:opacity-70 transition-opacity"
-            >
-              Contato
-            </button>
-          </li>
-
+          ))}
         </ul>
-
       </nav>
-
     </header>
-
   );
-
 }
